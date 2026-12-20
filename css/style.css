@@ -1,0 +1,101 @@
+/* OGARU ひとこと日記：本体のOGARUと同じ色・文字にそろえる */
+:root {
+  --bg: #ece2d0;        /* おがくずのベージュ */
+  --card: #fbf8f1;      /* 和紙 */
+  --line: #e2d5bf;
+  --text: #3a3027;      /* 濃い木の色 */
+  --muted: #7a6b59;
+  --accent: #66784a;    /* 苔の緑 */
+  --accent-soft: #e6e8d6;
+  --wood: #c9a578;      /* 木の板 */
+  --wood-dark: #5b4029;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ---------- ヘッダー ---------- */
+.header {
+  background: linear-gradient(180deg, #d6b588, var(--wood));
+  border-bottom: 1px solid #a9855a;
+}
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  color: var(--wood-dark);
+  text-shadow: 0 -1px 0 rgba(40, 24, 10, 0.55), 0 1px 0 rgba(255, 238, 205, 0.7);
+}
+.header a { color: var(--wood-dark); font-size: 0.85rem; }
+
+/* ---------- 本文 ---------- */
+.main { max-width: 680px; margin: 0 auto; padding: 24px 16px 40px; }
+
+h1 {
+  margin: 0 0 16px;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(90, 64, 38, 0.06);
+}
+.card p { margin: 0 0 16px; overflow-wrap: anywhere; }
+.card p:last-child { margin-bottom: 0; }
+.card h2 { margin: 0 0 6px; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+.main a { color: var(--accent); }
+
+/* ---------- フォーム ---------- */
+label { font-size: 0.9rem; color: var(--muted); }
+
+input,
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 32px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { opacity: 0.88; }
+
+.reply { padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); }

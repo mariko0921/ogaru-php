@@ -1,0 +1,6 @@
+# 秘密情報（DBのパスワード・AIのAPIキーなど）は GitHub に載せない
+config.php
+.env
+
+# macOS
+.DS_Store
