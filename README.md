@@ -18,7 +18,6 @@ https://ogaru.sakura.ne.jp/ogaru-php/
 
 ## ⑤工夫した点・こだわった点
 
-- PDOのプリペアドステートメントを使い、SQLインジェクションを防いだ。
 - 表示時に `htmlspecialchars()` を通し、XSSを防いだ。
 - 日付・未入力・文字数を、ブラウザ側だけでなくPHP側でもチェックした。
 - DBの接続情報を `config.php` に分け、GitHubに含めないようにした。
@@ -27,8 +26,8 @@ https://ogaru.sakura.ne.jp/ogaru-php/
 ## ⑥難しかった点・次回トライしたいこと（又は機能）
 
 - 日記を読んで、あたたかい言葉を返すAI機能（`ai_test.php` で練習中）
-- Oura Ringの健康データをMySQLに蓄積し、日記と並べて表示すること
-- ログイン機能を付け、以前制作したOGARUと連携すること
+- Oura Ringの健康データをMySQLに蓄積して日記と並べて表示すること
+- ログイン機能を付けて以前制作したOGARUと連携すること
 
 ## ファイル構成
 
