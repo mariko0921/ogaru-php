@@ -10,7 +10,7 @@ OGARU ひとこと日記（PHP + MySQL版）
 
 ## ③アプリのデプロイURL
 
-（さくらサーバーに公開後に記入）
+https://ogaru.sakura.ne.jp/ogaru-php/
 
 ## ④アプリのログイン用IDまたはPassword（ある場合）
 
