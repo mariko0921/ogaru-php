@@ -26,6 +26,22 @@ $stmt->bindValue(':entry_date', $entry_date, PDO::PARAM_STR);
 $stmt->bindValue(':content', $content, PDO::PARAM_STR);
 $stmt->execute();
 
+// 3-2. 今保存した行の番号（id）を受け取る
+$id = (int) $pdo->lastInsertId();
+
+// 3-3. OGARUの返事をもらう（失敗したら null）
+require_once __DIR__ . '/ai.php';
+$reply = ogaru_reply($content);
+
+// 3-4. 返事があれば、同じ行に書き足す
+if ($reply !== null) {
+  $sql = 'UPDATE health_diary SET ai_reply = :ai_reply, ai_replied_at = NOW() WHERE id = :id';
+  $stmt = $pdo->prepare($sql);
+  $stmt->bindValue(':ai_reply', $reply, PDO::PARAM_STR);
+  $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+  $stmt->execute();
+}
+
 // 4. 一覧に移動する
 header('Location: select.php');
 
